@@ -1,6 +1,6 @@
 # Jev-SEO Evidence Audit Report — https://www.telugujyothisham.com
 
-- **Generated (UTC):** 2026-12-03T18:16:06.094Z
+- **Generated (UTC):** 2026-12-04T23:18:37.670Z
 - **Overall Score:** **100/100 (Grade A)**
 - **Static SSG Pages Audited:** 568
 - **Sitemap Indexable URLs:** 211
@@ -37,13 +37,13 @@
 | `/classical-astrology-faq` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/contact` | contact_or_location | local | 94% | 93% | ✅ | ✅ |
 | `/cricket-sports-astrology-ind-u19-vs-uae-u19-prashna-guide` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-17` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-21` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-22` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-23` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-24` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-25` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-11-26` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/daily-panchangam-vishesham-2026-11-27` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 
 ## 4. Prioritized Action Tracker
 ✅ **Zero P1/P2/P3 issues detected.** All 52 Jev-SEO rules across Crawl, On-Page, Content, Links, Structured Data, AI Search Readiness, Performance, and Security passed.
