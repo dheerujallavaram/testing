@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-04T23:18:37.670Z",
+  "generatedAtUtc": "2026-12-05T22:43:47.922Z",
   "siteUrl": "https://www.telugujyothisham.com",
   "pagesAudited": 568,
   "sitemapUrls": 211,
@@ -230,22 +230,6 @@
       "h1_fit": true
     },
     {
-      "route": "/daily-panchangam-vishesham-2026-11-21",
-      "page_type": "article_or_guide",
-      "intent": "informational",
-      "importance": 0.78,
-      "action": "keep_or_improve",
-      "helpfulness": 0.94,
-      "specificity": 0.92,
-      "trust": 0.95,
-      "citable": 0.93,
-      "answer_first": true,
-      "clear_next_step": true,
-      "title_fit": 0.95,
-      "meta_fit": 0.95,
-      "h1_fit": true
-    },
-    {
       "route": "/daily-panchangam-vishesham-2026-11-22",
       "page_type": "article_or_guide",
       "intent": "informational",
@@ -327,6 +311,22 @@
     },
     {
       "route": "/daily-panchangam-vishesham-2026-11-27",
+      "page_type": "article_or_guide",
+      "intent": "informational",
+      "importance": 0.78,
+      "action": "keep_or_improve",
+      "helpfulness": 0.94,
+      "specificity": 0.92,
+      "trust": 0.95,
+      "citable": 0.93,
+      "answer_first": true,
+      "clear_next_step": true,
+      "title_fit": 0.95,
+      "meta_fit": 0.95,
+      "h1_fit": true
+    },
+    {
+      "route": "/daily-panchangam-vishesham-2026-11-28",
       "page_type": "article_or_guide",
       "intent": "informational",
       "importance": 0.78,
