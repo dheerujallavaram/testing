@@ -84,6 +84,7 @@ import { JHoraChartsWorkbench } from './JHoraChartsWorkbench';
 import { DeepVedicPredictionsChapters } from './DeepVedicPredictionsChapters';
 import { AdvancedVedicTimingSuite } from './AdvancedVedicTimingSuite';
 import { CosmicRadarAndBTRSuite } from './CosmicRadarAndBTRSuite';
+import { SectionErrorBoundary } from './SectionErrorBoundary';
 import { ChartStyleType } from '../utils/jhoraChartsEngine';
 
 interface JanmaKundaliGeneratorProps {
@@ -204,17 +205,21 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
     [selectedCityId]
   );
 
+  // Guard partial/empty mobile date & time inputs so astronomy engines never crash
+  const safeBirthDate = /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? birthDate : '1994-08-15';
+  const safeBirthTime = /^\d{1,2}:\d{2}/.test(birthTime) ? birthTime : '09:30';
+
   // High-precision NASA/JPL DE405 + Lahiri Chitrapaksha Ayanamsa calculation via astronomy-engine
   const chartData = useMemo(() => {
     const astro = computeAccurateJanmaKundali(
-      birthDate,
-      birthTime,
+      safeBirthDate,
+      safeBirthTime,
       selectedCity.lat,
       selectedCity.lon,
       selectedCity.tz
     );
 
-    const birthYear = Number(birthDate.split('-')[0]) || 1994;
+    const birthYear = Number(safeBirthDate.split('-')[0]) || 1994;
     const startDashaIdx = (astro.nakshatraIdx - 1) % 9;
     const currentYear = new Date().getFullYear();
     let cursorYear = birthYear;
@@ -252,7 +257,7 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
       ...astro,
       dashaList,
     };
-  }, [birthDate, birthTime, selectedCity]);
+  }, [safeBirthDate, safeBirthTime, selectedCity]);
 
   const activeDasha = chartData.dashaList.find((d) => d.isCurrent) || chartData.dashaList[0];
 
@@ -267,10 +272,10 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
     const neechaBhanga = checkNeechaBhangaRajaYoga(dignities, chartData.planets, lagnaIdx);
     const yogas = detectAllYogasAndDoshas(chartData.planets, lagnaIdx, dignities);
     const tripleKuja = evaluateTripleKujaDosha(chartData.planets, lagnaIdx);
-    const marriageTiming = calculateDynamicMarriageTiming(birthDate, lagnaIdx, moonIdx);
-    const dashaInfo = computeVimshottariFullTimeline(moonPlanet?.longitude ?? 220, birthDate, birthTime);
+    const marriageTiming = calculateDynamicMarriageTiming(safeBirthDate, lagnaIdx, moonIdx);
+    const dashaInfo = computeVimshottariFullTimeline(moonPlanet?.longitude ?? 220, safeBirthDate, safeBirthTime);
     const gochara12m = computeNext12MonthsGochara(moonIdx, lagnaIdx);
-    const panchangaProfile = buildPanchangaBirthProfile(chartData, birthDate, birthTime, selectedCity.labelTe);
+    const panchangaProfile = buildPanchangaBirthProfile(chartData, safeBirthDate, safeBirthTime, selectedCity.labelTe);
     const execSummary = generateExecutiveSummary(dignities, yogas, tripleKuja, dashaInfo, marriageTiming);
     const jhoraMaster = computeKundaliJHoraSphutasAndJaimini(chartData.planets, lagnaIdx);
     const bhriguShodashavarga = computeBhriguNadiAndShodashavargaReport(
@@ -280,8 +285,8 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
     );
     const kpReport = computeKPReportForKundali(
       chartData.planets,
-      birthDate,
-      birthTime,
+      safeBirthDate,
+      safeBirthTime,
       selectedCity.lat,
       selectedCity.lon,
       selectedCity.tz
@@ -296,22 +301,22 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
       const found = ashtakavarga.houses.find((h) => h.rashiIdx === sIdx);
       return found?.bindus ?? 28;
     });
-    const deepPredictions = computeDeepVedicPredictions(chartData.planets, lagnaIdx, birthDate);
+    const deepPredictions = computeDeepVedicPredictions(chartData.planets, lagnaIdx, safeBirthDate);
 
     return {
       lagnaProfile: generateLagnaCompleteProfile(chartData.planets, lagnaIdx),
       sunMoon144: getSunMoonCombination144(sunIdx, moonIdx),
       elementStrengths: evaluateMehtaElementalStrengths(chartData.planets, lagnaIdx),
-      specialSutras: evaluateMehtaSpecialSutras(chartData.planets, lagnaIdx, birthDate),
-      eventTimelines: generateLifeEventProbabilityTimeline(chartData.planets, lagnaIdx, birthDate),
+      specialSutras: evaluateMehtaSpecialSutras(chartData.planets, lagnaIdx, safeBirthDate),
+      eventTimelines: generateLifeEventProbabilityTimeline(chartData.planets, lagnaIdx, safeBirthDate),
       ashtakavarga,
       savSignBindus,
       deepPredictions,
       bhavaPredictions: generateBhavaPredictions(chartData.planets, lagnaIdx),
       all12Houses: generateAll12HousesCompleteAnalysis(chartData.planets, lagnaIdx),
-      bhriguCycles: generateBhriguLifeProgression(chartData.planets, lagnaIdx, birthDate),
+      bhriguCycles: generateBhriguLifeProgression(chartData.planets, lagnaIdx, safeBirthDate),
       remedies: generateVedicRemediesProfile(lagnaIdx, moonIdx),
-      saptamaMarriage: generateSaptamaMarriageAnalysis(chartData.planets, lagnaIdx, birthDate),
+      saptamaMarriage: generateSaptamaMarriageAnalysis(chartData.planets, lagnaIdx, safeBirthDate),
       dignities,
       neechaBhanga,
       yogas,
@@ -321,7 +326,7 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
       gochara12m,
       panchangaProfile,
       execSummary,
-      naadiTransitReport: generateCompleteNaadiTransitReport(chartData.planets, lagnaIdx, birthDate),
+      naadiTransitReport: generateCompleteNaadiTransitReport(chartData.planets, lagnaIdx, safeBirthDate),
       chandraRashiEncyclopedia: getRashiEncyclopediaByIdOrIndex(moonIdx),
       eightClassicalGranthas: evaluateEightClassicalGranthasForKundali({
         lagnaRashiIndex: lagnaIdx,
@@ -337,18 +342,18 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
         })),
       }),
       jhoraMaster,
-      divinePro: computeDivineVedicProReport(chartData.planets, lagnaIdx, birthDate, birthTime),
-      phalita: computePhalitaSynthesis(chartData.planets, lagnaIdx, birthDate, activeDasha?.lordTe),
+      divinePro: computeDivineVedicProReport(chartData.planets, lagnaIdx, safeBirthDate, safeBirthTime),
+      phalita: computePhalitaSynthesis(chartData.planets, lagnaIdx, safeBirthDate, activeDasha?.lordTe),
       personalVastu: computePersonalHoroscopeVastu(moonIdx),
       bhavarthaAyurveda: computeBhavarthaAndAyurvedaReport(chartData.planets, lagnaIdx),
       bhriguShodashavarga,
       kpReport,
       ratnaAdvisor,
     };
-  }, [chartData, birthDate, birthTime, selectedCity, activeDasha?.lordTe]);
+  }, [chartData, safeBirthDate, safeBirthTime, selectedCity, activeDasha?.lordTe]);
 
   const whatsappConsultUrl = `https://wa.me/918977986166?text=${encodeURIComponent(
-    `నమస్కారం బ్రహ్మశ్రీ ధీరజ్ శర్మ గారు, నా దృక్సిద్ధాంత జన్మ కుండలి వివరాలు:\nపేరు: ${name}\nపుట్టిన తేదీ: ${birthDate}\nసమయం: ${birthTime}\nప్రాంతం: ${selectedCity.labelTe}\nజన్మ రాశి: ${chartData.rashi.te}\nజన్మ నక్షత్రం: ${chartData.nakshatraName} (${chartData.pada}వ పాదం)\nజన్మ లగ్నం (D1): ${chartData.lagna.te}\nనవాంశ లగ్నం (D9): ${chartData.navamshaLagna.te}\nప్రస్తుత మహాదశ: ${activeDasha.lordTe}.\nసంపూర్ణ జాతక పరిశీలన మరియు పరిహారాల కోసం సంప్రదిస్తున్నాను.`
+    `నమస్కారం బ్రహ్మశ్రీ ధీరజ్ శర్మ గారు, నా దృక్సిద్ధాంత జన్మ కుండలి వివరాలు:\nపేరు: ${name}\nపుట్టిన తేదీ: ${safeBirthDate}\nసమయం: ${safeBirthTime}\nప్రాంతం: ${selectedCity.labelTe}\nజన్మ రాశి: ${chartData.rashi.te}\nజన్మ నక్షత్రం: ${chartData.nakshatraName} (${chartData.pada}వ పాదం)\nజన్మ లగ్నం (D1): ${chartData.lagna.te}\nనవాంశ లగ్నం (D9): ${chartData.navamshaLagna.te}\nప్రస్తుత మహాదశ: ${activeDasha.lordTe}.\nసంపూర్ణ జాతక పరిశీలన మరియు పరిహారాల కోసం సంప్రదిస్తున్నాను.`
   )}`;
 
   const activePlanetsMap = chartMode === 'D1' ? chartData.d1RashiPlanets : chartData.d9NavamshaPlanets;
@@ -372,8 +377,8 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
   ): string => {
     return buildComprehensiveJathakaPdfHtml({
       name: name.trim() || "జాతకుడు",
-      birthDate,
-      birthTime,
+      birthDate: safeBirthDate,
+      birthTime: safeBirthTime,
       cityName: selectedCity.labelTe,
       chartData,
       language: language === "en" ? "en" : "te",
@@ -382,20 +387,22 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
     });
   };
 
-  // Memoized HTML for the interactive live A4/Mobile Template Preview
+  // Memoized HTML for the interactive live A4/Mobile Template Preview (computed ONLY when print modal is open!)
   const liveTemplateHtml = useMemo(
     () =>
-      buildComprehensiveJathakaPdfHtml({
-        name: name.trim() || "జాతకుడు",
-        birthDate,
-        birthTime,
-        cityName: selectedCity.labelTe,
-        chartData,
-        language: language === "en" ? "en" : "te",
-        variant: pdfPreviewVariant,
-        usePlaceholders: useTemplatePlaceholders,
-      }),
-    [name, birthDate, birthTime, selectedCity, chartData, language, pdfPreviewVariant, useTemplatePlaceholders]
+      isPrintModalOpen
+        ? buildComprehensiveJathakaPdfHtml({
+            name: name.trim() || "జాతకుడు",
+            birthDate: safeBirthDate,
+            birthTime: safeBirthTime,
+            cityName: selectedCity.labelTe,
+            chartData,
+            language: language === "en" ? "en" : "te",
+            variant: pdfPreviewVariant,
+            usePlaceholders: useTemplatePlaceholders,
+          })
+        : '',
+    [isPrintModalOpen, name, safeBirthDate, safeBirthTime, selectedCity, chartData, language, pdfPreviewVariant, useTemplatePlaceholders]
   );
 
   // Print the clean A4 / Mobile PDF template directly via the embedded iframe
@@ -927,14 +934,16 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
       </div>
 
       {/* Jagannatha Hora Pro Multi-Chart Studio (South / North / East Indian, D1–D60, Sudarshana, Ashtakavarga) */}
-      <JHoraChartsWorkbench
-        nativeName={name}
-        birthTime={birthTime}
-        planets={chartData.planets}
-        savSignBindus={predictions.savSignBindus}
-        chartStyle={jhoraChartStyle}
-        onChartStyleChange={setJhoraChartStyle}
-      />
+      <SectionErrorBoundary sectionLabel="షోడశవర్గ చక్రాలు (JHora Charts)">
+        <JHoraChartsWorkbench
+          nativeName={name}
+          birthTime={safeBirthTime}
+          planets={chartData.planets}
+          savSignBindus={predictions.savSignBindus}
+          chartStyle={jhoraChartStyle}
+          onChartStyleChange={setJhoraChartStyle}
+        />
+      </SectionErrorBoundary>
 
       {/* ==========================================================================
           COMPLETE PRINT & SCREEN REPORT — 17 DEDICATED PAGES WITH DYNAMIC HEIGHT
@@ -4995,30 +5004,36 @@ export const JanmaKundaliGenerator: React.FC<JanmaKundaliGeneratorProps> = ({
         </div>
 
         {/* CHAPTERS 30–32: JAIMINI CHARA DASHA + SHADBALA + 5-YR TRANSIT FORECAST + 6 REAL-LIFE VERDICTS & D60 DEITY */}
-        <DeepVedicPredictionsChapters
-          nativeName={name}
-          deepPredictions={predictions.deepPredictions}
-        />
+        <SectionErrorBoundary sectionLabel="జైమిని & షడ్బల ఫలితాలు">
+          <DeepVedicPredictionsChapters
+            nativeName={name}
+            deepPredictions={predictions.deepPredictions}
+          />
+        </SectionErrorBoundary>
 
         {/* CHAPTERS 33–35: PRATYANTARDASHA + DOUBLE TRANSIT + TAJIKA VARSHAPHAL + ASHTOTTARI/YOGINI + PRINTABLE PLATES */}
-        <AdvancedVedicTimingSuite
-          nativeName={name}
-          birthDate={birthDate}
-          birthTime={birthTime}
-          planets={chartData.planets}
-          balanceFraction={chartData.balanceFraction}
-          selectedChartStyle={jhoraChartStyle}
-        />
+        <SectionErrorBoundary sectionLabel="దశా & వర్షఫల్ విశ్లేషణ">
+          <AdvancedVedicTimingSuite
+            nativeName={name}
+            birthDate={safeBirthDate}
+            birthTime={safeBirthTime}
+            planets={chartData.planets}
+            balanceFraction={chartData.balanceFraction}
+            selectedChartStyle={jhoraChartStyle}
+          />
+        </SectionErrorBoundary>
 
         {/* CHAPTERS 36–37: BIRTH TIME RECTIFICATION (KUNDA/TATWA LAB) + LIVE COSMIC SKY WHEEL & 12-MONTH POWER GRAPH */}
-        <CosmicRadarAndBTRSuite
-          birthDate={birthDate}
-          birthTime={birthTime}
-          cityId={selectedCityId}
-          natalLagnaIdx={chartData.planets[0]?.rashiIdx ?? 0}
-          natalMoonIdx={chartData.planets[2]?.rashiIdx ?? 0}
-          onApplyCorrectedBirthTime={(newTime) => setBirthTime(newTime)}
-        />
+        <SectionErrorBoundary sectionLabel="జన్మ సమయ శుద్ధి (BTR) & లైవ్ గ్రహ రాడార్">
+          <CosmicRadarAndBTRSuite
+            birthDate={safeBirthDate}
+            birthTime={safeBirthTime}
+            cityId={selectedCityId}
+            natalLagnaIdx={chartData.planets[0]?.rashiIdx ?? 0}
+            natalMoonIdx={chartData.planets[2]?.rashiIdx ?? 0}
+            onApplyCorrectedBirthTime={(newTime) => setBirthTime(newTime)}
+          />
+        </SectionErrorBoundary>
 
         {/* Royal Pandit Blessing, Signature & Website Seal at End of Report */}
         <div className="bg-white rounded-3xl p-4 sm:p-6 print:p-3 border-2 border-amber-300 shadow-2xs space-y-4 print:space-y-3 print-page-break page print-page-sheet">

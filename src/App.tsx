@@ -43,6 +43,11 @@ import {
 import { DailySubhashithamCard } from './components/DailySubhashithamCard';
 import { RashiPhalaluSeoEnrichment } from './components/RashiPhalaluSeoEnrichment';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import {
+  SectionErrorBoundary,
+  isChunkLoadError,
+  triggerSafeChunkReloadOnce,
+} from './components/SectionErrorBoundary';
 
 export type PanchangamSubTab = 'main' | 'gowri-hora' | 'tarabalam' | 'sankalpam';
 
@@ -52,9 +57,19 @@ function lazyWithRetry<T extends React.ComponentType<any>>(
   return lazy(async () => {
     try {
       return await importer();
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      return await importer();
+    } catch (firstErr) {
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      try {
+        return await importer();
+      } catch (secondErr) {
+        if (isChunkLoadError(secondErr) || isChunkLoadError(firstErr)) {
+          if (triggerSafeChunkReloadOnce()) {
+            // Keep suspense pending briefly while browser reloads fresh manifest
+            return new Promise<{ default: T }>(() => {});
+          }
+        }
+        throw secondErr;
+      }
     }
   });
 }
@@ -306,11 +321,17 @@ export function resolveTabFromLocation(): NavTab {
   if (
     pathname === '/mee-jatakam' ||
     pathname.endsWith('/mee-jatakam') ||
+    pathname === '/mee-jathakam' ||
+    pathname === '/jathakam' ||
+    pathname === '/jatakam' ||
+    pathname === '/kundali' ||
+    pathname === '/horoscope' ||
     pathname === '/janma-kundali' ||
     pathname === '/prashna-kundali' ||
     pathname === '/ratna-rudraksha' ||
     hash === '#jathakam' ||
-    hash === '#mee-jatakam'
+    hash === '#mee-jatakam' ||
+    hash === '#janma-kundali'
   ) {
     return 'jathakam';
   }
@@ -920,10 +941,14 @@ function AppContent() {
         path === '/prashna-kundali' ||
         path === '/ratna-rudraksha'
       ) {
+        setIsAdminView(false);
+        setIsBtrView(false);
+        setIsCalendarView(false);
         setIsSampleJathakamView(false);
         setIsFestivalsCalendarView(false);
         setActiveArticleSlug(null);
         setActiveNakshatraSlug(null);
+        setActiveCityTimingSlug(null);
         setIsVedicDirectoryView(false);
         setActiveTab('jathakam');
         if (typeof window !== 'undefined') {
@@ -1106,8 +1131,13 @@ function AppContent() {
       return;
     }
 
+    setIsAdminView(false);
+    setIsBtrView(false);
+    setIsSampleJathakamView(false);
+    setIsCalendarView(false);
     setActiveArticleSlug(null);
     setActiveNakshatraSlug(null);
+    setActiveCityTimingSlug(null);
     setIsVedicDirectoryView(false);
     setIsFestivalsCalendarView(false);
     setActiveTab(topic.targetTab);
@@ -1302,7 +1332,7 @@ function AppContent() {
         onSelectSearchTopic={handleSelectSearchTopic}
       />
 
-      {!isAdminView && !activeArticleSlug && (
+      {!isAdminView && !activeArticleSlug && currentDay.panchanga.masam.includes('కార్తీక') && (
         <div className="no-print">
           <KartikaScrollingTicker
             onNavigateKartika={() => {
@@ -1543,20 +1573,24 @@ function AppContent() {
                 </div>
               </div>
 
-              <Suspense fallback={<SectionLoader minHeight="min-h-[600px]" />}>
-                <JanmaKundaliGenerator
-                  onOpenBooking={() => handleOpenBooking()}
-                  prefillClient={prefillClient}
-                />
-              </Suspense>
-
-              <div className="no-print">
-                <Suspense fallback={<SectionLoader minHeight="min-h-[420px]" />}>
-                  <VedicAstrologyHub
-                    initialSection="pontana"
+              <SectionErrorBoundary sectionLabel="జన్మ కుండలి (Janma Kundali)">
+                <Suspense fallback={<SectionLoader minHeight="min-h-[600px]" />}>
+                  <JanmaKundaliGenerator
                     onOpenBooking={() => handleOpenBooking()}
+                    prefillClient={prefillClient}
                   />
                 </Suspense>
+              </SectionErrorBoundary>
+
+              <div className="no-print">
+                <SectionErrorBoundary sectionLabel="వైదిక జ్యోతిష సాధనాలు (Vedic Tools)">
+                  <Suspense fallback={<SectionLoader minHeight="min-h-[420px]" />}>
+                    <VedicAstrologyHub
+                      initialSection="pontana"
+                      onOpenBooking={() => handleOpenBooking()}
+                    />
+                  </Suspense>
+                </SectionErrorBoundary>
               </div>
             </div>
           )}

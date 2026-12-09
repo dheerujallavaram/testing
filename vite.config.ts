@@ -63,8 +63,20 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          globPatterns: [
+            'index.html',
+            'manifest.webmanifest',
+            'assets/*.css',
+            'favicon-*.png',
+            'apple-touch-icon.png',
+            'pwa-maskable-*.png',
+            'ganapathi-favicon.svg',
+          ],
+          cleanupOutdatedCaches: true,
+          skipWaiting: true,
+          clientsClaim: true,
+          navigateFallbackDenylist: [/^\/api\//, /^\/assets\//, /^\/social-cards\//],
+          maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

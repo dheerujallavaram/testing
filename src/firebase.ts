@@ -509,7 +509,7 @@ export function subscribeUserFamilyVault(
       onData(items);
     },
     (error) => {
-      handleFirestoreError(error, OperationType.LIST, colPath);
+      console.warn('[FamilyVault] Cloud sync paused, continuing with local browser vault:', error);
     }
   );
 }

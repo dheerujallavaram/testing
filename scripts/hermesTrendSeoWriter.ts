@@ -119,7 +119,9 @@ function distillVedicThemesFromSignals(params: {
     '#ShubhaMuhurtham',
   ];
 
-  if (/కార్తీక|karthika|kartika/i.test(corpus)) {
+  const isKartikaMasamNow = /కార్తీక/i.test(params.masamTe);
+
+  if (isKartikaMasamNow && /కార్తీక|karthika|kartika/i.test(corpus)) {
     themesTe.push('కార్తీక మాస పుణ్య తిథులు, దీపారాధన & వ్రత నియమాలు');
     themesEn.push('Kartika Masam sacred rituals, Deeparadhana & auspicious dates');
     keywordsTe.push('కార్తీక మాసం పూజా విధానం & దీపారాధన');
@@ -127,9 +129,15 @@ function distillVedicThemesFromSignals(params: {
     hashtags.push('#KarthikaMasam');
   }
   if (/సోమవారం|somavaram|monday|శివ/i.test(corpus)) {
-    keywordsTe.push('కార్తీక సోమవారం శివాభిషేకం');
-    keywordsEn.push('Karthika Somavaram Shiva Abhishekam');
-    hashtags.push('#KarthikaSomavaram');
+    if (isKartikaMasamNow) {
+      keywordsTe.push('కార్తీక సోమవారం శివాభిషేకం');
+      keywordsEn.push('Karthika Somavaram Shiva Abhishekam');
+      hashtags.push('#KarthikaSomavaram');
+    } else {
+      keywordsTe.push('సోమవారం శివాభిషేకం & రుద్రారాధన');
+      keywordsEn.push('Somavaram Shiva Abhishekam & Vedic Pooja');
+      hashtags.push('#Somavaram');
+    }
   }
   if (/వివాహ|పెళ్లి|marriage|vivaha|muhurth|ముహూర్త/i.test(corpus)) {
     themesTe.push('వివాహ యోగం, గురు-శుక్ర బలం & శుభ ముహూర్త పరిశీలన');
@@ -235,7 +243,7 @@ async function gatherLiveSearchTrends(todayIso: string): Promise<{
   const [indiaTrends, teAstroNews, enAstroNews] = await Promise.all([
     fetchRssItems('https://trends.google.com/trending/rss?geo=IN', 'Google Trends IN', 6),
     fetchRssItems(
-      'https://news.google.com/rss/search?q=telugu+panchangam+OR+rashi+phalalu+OR+karthika+masam+OR+ekadashi+OR+muhurtham&hl=te&gl=IN&ceid=IN:te',
+      'https://news.google.com/rss/search?q=telugu+panchangam+OR+rashi+phalalu+OR+ekadashi+OR+muhurtham+OR+dhanurmasam+OR+margashira&hl=te&gl=IN&ceid=IN:te',
       'Google News Telugu Astrology',
       6
     ),
@@ -262,7 +270,7 @@ async function gatherLiveSearchTrends(todayIso: string): Promise<{
       });
       const res = await ai.models.generateContent({
         model: 'gemini-4-hydrogen',
-        contents: `Date: ${todayIso}. Search current trending Telugu astrology, Panchangam, Vrata/Ekadashi, Karthika Masam, Graha transit, or Muhurtham topics in Andhra Pradesh, Telangana & India today. Return a crisp bullet summary of the top 5 real-time search intents in Telugu and English.`,
+        contents: `Date: ${todayIso}. Search current trending Telugu astrology, Panchangam, Vrata/Ekadashi, Graha transit, or Muhurtham topics in Andhra Pradesh, Telangana & India today. Do NOT include ended past-month festivals such as Kartika Masam unless today's lunar month is Kartika. Return a crisp bullet summary of the top 5 real-time search intents in Telugu and English.`,
         config: {
           tools: [{ googleSearch: {} }],
         },
@@ -676,7 +684,7 @@ async function main() {
 
   const nextVrataLabelTe = upcomingVrata
     ? `${upcomingVrata.titleTe} (${upcomingVrata.isoDate})`
-    : 'కార్తీక & మార్గశిర శుభ వ్రతాలు';
+    : 'రాబోయే ఏకాదశి & శుభ వ్రతాలు';
   const nextVrataLabelEn = upcomingVrata
     ? `${upcomingVrata.titleEn} (${upcomingVrata.isoDate})`
     : 'Upcoming Ekadashi & Vrata Dates';

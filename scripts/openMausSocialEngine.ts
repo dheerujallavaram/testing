@@ -119,17 +119,27 @@ export async function buildPlatformNativePosts(): Promise<{
   const topRashisTe = topRashis.map((r) => `${r.symbol} ${r.teluguName}`).join(' • ');
   const topRashisEn = topRashis.map((r) => r.englishName).join(', ');
 
-  const articleSlug = trendData?.linkedArticleSlug || `daily-panchangam-vishesham-${day.isoDate}`;
+  const isKartikaMasamNow = /కార్తీక/i.test(day.panchanga.masam);
+  const stripEndedKartika = (val: string) =>
+    isKartikaMasamNow ? true : !/కార్తీక|karthik|kartik/i.test(val);
+
+  const isTrendFreshForToday = trendData?.dateIso === day.isoDate;
+  const articleSlug =
+    (isTrendFreshForToday ? trendData?.linkedArticleSlug : undefined) ||
+    `daily-panchangam-vishesham-${day.isoDate}`;
   const articleUrl = `${SITE_URL}/${articleSlug}`;
   const cardPublicRelPath = 'public/social-cards/daily-panchangam-card.png';
   const publicImageUrl = `${SITE_URL}/social-cards/daily-panchangam-card.png`;
 
-  const keywordsTe = (trendData?.trendingKeywordsTe || [
+  const fallbackKeywordsTe = [
     'నేటి తెలుగు పంచాంగం',
     `${cleanTithi} తిథి & ${cleanNak} నక్షత్రం`,
     'నేటి రాశి ఫలాలు తెలుగులో',
     'అభిజిత్ ముహూర్తం & రాహుకాలం',
-  ]).slice(0, 6);
+  ];
+  const rawKeywordsTe = (isTrendFreshForToday ? trendData?.trendingKeywordsTe : undefined) || fallbackKeywordsTe;
+  const keywordsTe = rawKeywordsTe.filter(stripEndedKartika).slice(0, 6);
+  if (keywordsTe.length === 0) keywordsTe.push(...fallbackKeywordsTe);
 
   const cleanTithiEn = translatePanchangamString(cleanTithi, 'en').replace(/\s+/g, ' ').trim();
   const cleanNakEn = translatePanchangamString(cleanNak, 'en').replace(/\s+/g, ' ').trim();
@@ -145,18 +155,22 @@ export async function buildPlatformNativePosts(): Promise<{
     .replace(/\s+/g, ' ')
     .trim();
 
-  const keywordsEn = (trendData?.trendingKeywordsEn || [
+  const fallbackKeywordsEn = [
     `Today Telugu Panchangam ${day.isoDate}`,
     `${cleanTithiEn} Tithi ${cleanNakEn} Nakshatra`,
     'Daily Rashi Phalalu Telugu',
     'Shubha Muhurtham Hyderabad',
-  ])
+  ];
+  const rawKeywordsEn = (isTrendFreshForToday ? trendData?.trendingKeywordsEn : undefined) || fallbackKeywordsEn;
+  const keywordsEn = rawKeywordsEn
+    .filter(stripEndedKartika)
     .map((kw) => translatePanchangamString(kw, 'en').replace(/\s+/g, ' ').trim())
     .slice(0, 6);
+  if (keywordsEn.length === 0) keywordsEn.push(...fallbackKeywordsEn);
 
   const baseHashtags = cleanHashtags(
     [
-      ...(trendData?.socialHashtags || []),
+      ...((isTrendFreshForToday ? trendData?.socialHashtags : []) || []).filter(stripEndedKartika),
       '#TeluguPanchangam',
       '#TeluguJyothisham',
       '#RasiPhalalu',

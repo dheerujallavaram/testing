@@ -1,9 +1,9 @@
 # Jev-SEO Evidence Audit Report — https://www.telugujyothisham.com
 
-- **Generated (UTC):** 2026-12-08T05:06:36.669Z
+- **Generated (UTC):** 2026-11-25T11:37:05.165Z
 - **Overall Score:** **100/100 (Grade A)**
-- **Static SSG Pages Audited:** 568
-- **Sitemap Indexable URLs:** 211
+- **Static SSG Pages Audited:** 556
+- **Sitemap Indexable URLs:** 199
 - **Deterministic Rules Passed:** **52/52**
 - **Actionable Findings (P1–P3):** 0
 
@@ -37,13 +37,13 @@
 | `/classical-astrology-faq` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/contact` | contact_or_location | local | 94% | 93% | ✅ | ✅ |
 | `/cricket-sports-astrology-ind-u19-vs-uae-u19-prashna-guide` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-24` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-25` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-26` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-27` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-28` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-29` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/daily-panchangam-vishesham-2026-11-30` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/daily-panchangam-vishesham-2026-11-16` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/daily-panchangam-vishesham-2026-11-17` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/disclaimer` | legal_or_policy | informational | 94% | 93% | ✅ | ✅ |
+| `/dosha-pariharalu` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/dwadasa-rashi-rahasyalu` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/festivals` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/festivals-calendar` | category_or_listing | informational | 94% | 93% | ✅ | ✅ |
 
 ## 4. Prioritized Action Tracker
 ✅ **Zero P1/P2/P3 issues detected.** All 52 Jev-SEO rules across Crawl, On-Page, Content, Links, Structured Data, AI Search Readiness, Performance, and Security passed.

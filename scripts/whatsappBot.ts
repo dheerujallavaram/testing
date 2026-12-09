@@ -251,34 +251,23 @@ export async function handleIncomingWhatsAppMessage(
     return;
   }
 
-  // 5. Kartika Masam Ekavara Rudrabhishekam
+  // 5. Evergreen Rudrabhishekam / Special Pooja Inquiry
   if (
-    text.includes('kartika') ||
     text.includes('rudra') ||
-    text.includes('కార్తీక') ||
     text.includes('రుద్ర') ||
-    text.includes('అభిషేకం') ||
-    text === '5' ||
-    text === 'btn_kartika'
+    text.includes('అభిషేకం')
   ) {
-    const kartikaMsg = [
-      '🔱 *కార్తీక మాస పవిత్ర ఏకవార రుద్రాభిషేకం & పవిత్ర ప్రసాదం*',
+    const poojaInfoMsg = [
+      '🔱 *శ్రీ పరమేశ్వర రుద్రాభిషేకం & ప్రత్యేక వైదిక పూజా సేవలు*',
       'శ్రీలక్ష్మి గణపతి జ్యోతిషాలయం • బ్రహ్మశ్రీ జల్లవరం సాయి ధీరజ్ శర్మ గారు',
       '',
-      'నెల రోజుల పాటు భక్తుల గోత్రనామాలతో శ్రీ పరమేశ్వరునికి నిత్య ఏకవార రుద్రాభిషేకం నిర్వహింపబడును.',
+      '• ప్రత్యక్ష & ఆన్‌లైన్ గోత్రనామ సంకల్ప రుద్రాభిషేకం, గ్రహ శాంతి హోమాలు & వ్రతాలు',
+      '• వ్యక్తిగత జాతక పరిశీలన & శుభ ముహూర్త నిర్ణయం',
       '',
-      '🎁 *పవిత్ర ప్రసాదం (స్పీడ్ పోస్ట్ ద్వారా ఇంటికి ఉచితం):*',
-      '• స్వామివారి దివ్య విభూతి',
-      '• పరమ పవిత్ర చందనం/గంధం',
-      '• కాశీ విశ్వనాథుని సన్నిధి నుండి తెచ్చిన కాలభైరవ రక్షా సూత్రం',
-      '',
-      '💰 *దక్షిణ:* ₹2,500/- (నెల రోజులకు కలిపి)',
-      '🏦 *అధికారిక UPI ID:* 7013079166@kotakbank (Kotak Mahindra Bank)',
-      '',
-      '👉 *ఆన్‌లైన్ గోత్రనామాల నమోదు:* https://www.telugujyothisham.com/kartika-abhishekam',
+      '🌐 *పూజా సేవలు & బుకింగ్:* https://www.telugujyothisham.com/services',
       '📞 *సంప్రదించండి:* +91 8977986166',
     ].join('\n');
-    await sendWhatsAppTextMessage(fromPhone, kartikaMsg);
+    await sendWhatsAppTextMessage(fromPhone, poojaInfoMsg);
     return;
   }
 
@@ -290,10 +279,9 @@ export async function handleIncomingWhatsAppMessage(
     'మీకు ఏ సమాచారం కావాలో క్రింది సంఖ్యను టైప్ చేసి పంపండి లేదా బటన్ క్లిక్ చేయండి:',
     '',
     '1️⃣ *నేటి పంచాంగం* (Today Panchangam)',
-    '2️⃣ *ఉచిత 30-పేజీల జాతకం PDF* (Free Kundali PDF)',
+    '2️⃣ *ఉచిత 100-పేజీల జాతకం PDF* (Free Kundali PDF)',
     '3️⃣ *శుభ ముహూర్తం* (Auspicious Muhurtham)',
     '4️⃣ *పూజా సేవలు & సంప్రదింపు* (Pooja & Consultation)',
-    '5️⃣ *కార్తీక మాస రుద్రాభిషేకం* (Kartika Rudrabhishekam)',
     '',
     '🌐 వెబ్‌సైట్: https://www.telugujyothisham.com',
   ].join('\n');
