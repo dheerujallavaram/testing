@@ -1,9 +1,9 @@
 # Jev-SEO Evidence Audit Report — https://www.telugujyothisham.com
 
-- **Generated (UTC):** 2026-12-10T06:17:55.311Z
+- **Generated (UTC):** 2026-12-11T08:07:15.110Z
 - **Overall Score:** **100/100 (Grade A)**
-- **Static SSG Pages Audited:** 558
-- **Sitemap Indexable URLs:** 201
+- **Static SSG Pages Audited:** 559
+- **Sitemap Indexable URLs:** 202
 - **Deterministic Rules Passed:** **52/52**
 - **Actionable Findings (P1–P3):** 0
 
@@ -41,9 +41,9 @@
 | `/daily-panchangam-vishesham-2026-11-17` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-12-09` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/daily-panchangam-vishesham-2026-12-10` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
+| `/daily-panchangam-vishesham-2026-12-11` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 | `/disclaimer` | legal_or_policy | informational | 94% | 93% | ✅ | ✅ |
 | `/dosha-pariharalu` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
-| `/dwadasa-rashi-rahasyalu` | article_or_guide | informational | 94% | 93% | ✅ | ✅ |
 
 ## 4. Prioritized Action Tracker
 ✅ **Zero P1/P2/P3 issues detected.** All 52 Jev-SEO rules across Crawl, On-Page, Content, Links, Structured Data, AI Search Readiness, Performance, and Security passed.
