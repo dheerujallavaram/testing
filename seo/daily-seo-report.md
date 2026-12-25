@@ -1,9 +1,9 @@
-# Daily Automated SEO Report — 2026-12-25 (IST)
+# Daily Automated SEO Report — 2026-12-26 (IST)
 
 - **Site:** https://www.telugujyothisham.com
-- **Today's Panchangam Sync:** Tithi: విదియ | Nakshatram: పునర్వసు
-- **Today's Spotlight Rashi:** మిథునం (`/rashi-phalalu/mithunam`)
-- **Today's Trending Article:** https://www.telugujyothisham.com/daily-panchangam-vishesham-2026-12-25
+- **Today's Panchangam Sync:** Tithi: తదియ | Nakshatram: పుష్యమి
+- **Today's Spotlight Rashi:** కర్కాటకం (`/rashi-phalalu/karkatakam`)
+- **Today's Trending Article:** https://www.telugujyothisham.com/daily-panchangam-vishesham-2026-12-26
 - **Sitemap Indexable URLs:** 211
 - **Routes Audited (`Illyism/seo-skills` gates):** 143
 - **FATAL Issues:** 0
@@ -12,12 +12,12 @@
 - **Submitted Daily Priority URLs (13):**
   - https://www.telugujyothisham.com/
   - https://www.telugujyothisham.com/panchangam
-  - https://www.telugujyothisham.com/panchangam/2026-12-25
+  - https://www.telugujyothisham.com/panchangam/2026-12-26
   - https://www.telugujyothisham.com/panchangam/hyderabad
   - https://www.telugujyothisham.com/rashi-phalalu
-  - https://www.telugujyothisham.com/rashi-phalalu/mithunam
+  - https://www.telugujyothisham.com/rashi-phalalu/karkatakam
   - https://www.telugujyothisham.com/vedic-articles
-  - https://www.telugujyothisham.com/daily-panchangam-vishesham-2026-12-25
+  - https://www.telugujyothisham.com/daily-panchangam-vishesham-2026-12-26
   - https://www.telugujyothisham.com/janma-kundali
   - https://www.telugujyothisham.com/vivaha-pontana
   - https://www.telugujyothisham.com/muhurtham
